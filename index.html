@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 8 • Деякі види теплових двигунів. Екологічні проблеми використання теплових машин (8 клас)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax для відображення фізичних формул, дробів та одиниць вимірювання -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        .physics-board {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+        }
+
+        /* Зошитова сітка в клітинку */
+        .notebook-grid {
+            background-size: 28px 28px;
+            background-image: 
+                linear-gradient(to right, #cbd5e1 1px, transparent 1px),
+                linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
+            border: 1px solid #94a3b8;
+        }
+
+        /* Поля для введення відповідей */
+        .input-box {
+            border-bottom: 4px solid #0284c7;
+            background-color: #f0f9ff;
+            color: #0c4a6e;
+            font-weight: 900;
+            padding: 6px 12px;
+            text-align: center;
+            outline: none;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.2s;
+        }
+        .input-box:focus {
+            background-color: #e0f2fe;
+            border-bottom-color: #0369a1;
+        }
+
+        /* Помітний скролбар для зручної навігації */
+        ::-webkit-scrollbar { width: 14px; height: 14px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 7px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 7px; border: 3px solid #e2e8f0; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .btn-interactive {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-interactive:hover { transform: translateY(-2px); }
+        .btn-interactive:active { transform: translateY(0); }
+    </style>
+</head>
+<body class="w-screen h-screen flex flex-col overflow-hidden bg-slate-100 select-none">
+
+    <!-- ШАПКА УРОКУ -->
+    <header class="bg-white border-b-2 border-slate-200 px-4 md:px-8 py-3.5 flex items-center justify-between shrink-0 shadow-sm z-20">
+        <div class="flex items-center gap-4 md:gap-6">
+            <!-- Рамка УРОК 8 зліва як на скріншоті 1 -->
+            <div class="border-4 border-slate-800 px-4 py-1.5 rounded-xl bg-white flex flex-col items-center justify-center min-w-[78px] shrink-0">
+                <span class="text-xs font-black text-slate-700 uppercase tracking-wider leading-none">Урок</span>
+                <span class="text-3xl md:text-4xl font-black text-slate-900 leading-none mt-1">8</span>
+            </div>
+            <div>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+                    Деякі види теплових двигунів. Екологічні проблеми використання теплових машин
+                </h1>
+                <p class="text-base md:text-lg text-slate-500 font-bold mt-0.5">Фізика 8 клас • Інтерактивний робочий зошит</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <!-- Логотип атома справа як на скріншоті 1 -->
+            <div class="hidden sm:flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-50 border-2 border-slate-800 text-slate-900 shrink-0">
+                <svg viewBox="0 0 100 100" class="w-12 h-12">
+                    <circle cx="50" cy="50" r="10" fill="currentColor"/>
+                    <ellipse cx="50" cy="50" rx="42" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(0 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="42" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(60 50 50)"/>
+                    <ellipse cx="50" cy="50" rx="42" ry="16" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(120 50 50)"/>
+                </svg>
+            </div>
+            <button onclick="toggleFullscreen()" class="hidden md:flex p-3.5 text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition border-2 border-slate-300" title="На весь екран">
+                <i class="fas fa-expand text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ПАНЕЛЬ ШВИДКОГО ПЕРЕХОДУ ДО РОЗДІЛІВ -->
+    <nav class="bg-white/95 border-b border-slate-200 px-4 md:px-8 py-2.5 flex items-center gap-2 overflow-x-auto shrink-0 z-10">
+        <span class="text-base font-extrabold text-slate-500 mr-1 shrink-0">Розділи:</span>
+        <button onclick="scrollToSection('sec-1-3')" class="px-4 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 font-extrabold text-base md:text-lg shrink-0 transition">1–3. Пригадай!</button>
+        <button onclick="scrollToSection('sec-4-5')" class="px-4 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 font-extrabold text-base md:text-lg shrink-0 transition">4–5. Види двигунів і такти ДВЗ</button>
+        <button onclick="scrollToSection('sec-6-7')" class="px-4 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-base md:text-lg shrink-0 transition">6–7. Турбіна та теорія</button>
+        <button onclick="scrollToSection('sec-8-10')" class="px-4 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-extrabold text-base md:text-lg shrink-0 transition">8–10. Запитання та екологія</button>
+        <button onclick="scrollToSection('sec-11')" class="px-4 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-300 font-extrabold text-base md:text-lg shrink-0 transition">11. Задачі (11.1–11.2)</button>
+    </nav>
+
+    <!-- ОСНОВНИЙ КОНТЕНТ ЗІ СКРОЛІНГОМ -->
+    <main id="main-scroll" class="flex-grow overflow-y-auto p-4 md:p-8 flex flex-col items-center max-w-[1280px] mx-auto w-full space-y-8 pb-24">
+
+        <!-- ЗАВДАННЯ 1–3 (Скріншот 1) -->
+        <section id="sec-1-3" class="physics-board rounded-3xl p-6 md:p-10 w-full flex flex-col gap-7">
+            
+            <!-- Пункти 1 та 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 flex items-start gap-5">
+                    <div class="w-12 h-12 rounded-xl bg-slate-800 text-white font-black text-2xl flex items-center justify-center shrink-0">1</div>
+                    <p class="text-2xl md:text-3xl font-bold text-slate-800 leading-snug">Налаштуйся на активну роботу на уроці.</p>
+                </div>
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 flex items-start gap-5">
+                    <div class="w-12 h-12 rounded-xl bg-slate-800 text-white font-black text-2xl flex items-center justify-center shrink-0">2</div>
+                    <p class="text-2xl md:text-3xl font-bold text-slate-800 leading-snug">Попрацюй за методикою перевірки домашнього завдання.</p>
+                </div>
+            </div>
+
+            <!-- Пункт 3: Пригадай! -->
+            <div class="space-y-5">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 flex items-start gap-3">
+                    <span class="text-sky-600">3.</span> Пригадай!
+                </h2>
+
+                <!-- Запитання 3.1 -->
+                <div class="bg-white border-2 border-sky-100 shadow-sm rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-sky-600">•</span> Що називають тепловою машиною?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-sky-50 min-h-[74px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-sky-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-sky-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">
+                            <i class="fa-solid fa-eye mr-2"></i> Показати відповідь
+                        </span>
+                    </button>
+                    <div class="hidden bg-sky-50 border-2 border-sky-300 text-sky-950 p-6 rounded-xl text-2xl font-bold leading-relaxed">
+                        <strong>Тепловою машиною (тепловим двигуном)</strong> називають машину (пристрій), що працює циклічно та перетворює енергію палива на механічну роботу.
+                    </div>
+                </div>
+
+                <!-- Запитання 3.2 -->
+                <div class="bg-white border-2 border-sky-100 shadow-sm rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-sky-600">•</span> З яких конструктивних елементів складається будь-яка теплова машина?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-sky-50 min-h-[74px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-sky-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-sky-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">
+                            <i class="fa-solid fa-eye mr-2"></i> Показати відповідь
+                        </span>
+                    </button>
+                    <div class="hidden bg-sky-50 border-2 border-sky-300 text-sky-950 p-6 rounded-xl text-2xl font-bold leading-relaxed">
+                        Будь-яка теплова машина складається з трьох основних частин: <strong>нагрівника</strong>, <strong>робочого тіла</strong> (газу або пари) та <strong>холодильника</strong>.
+                    </div>
+                </div>
+
+                <!-- Запитання 3.3 -->
+                <div class="bg-white border-2 border-sky-100 shadow-sm rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-sky-600">•</span> Яке перетворення енергії відбувається в теплових двигунах?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-sky-50 min-h-[74px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-sky-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-sky-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">
+                            <i class="fa-solid fa-eye mr-2"></i> Показати відповідь
+                        </span>
+                    </button>
+                    <div class="hidden bg-sky-50 border-2 border-sky-300 text-sky-950 p-6 rounded-xl text-2xl font-bold leading-relaxed">
+                        У теплових двигунах <strong>внутрішня енергія</strong> палива (гарячого газу або пари) перетворюється на <strong>механічну енергію</strong> (механічну роботу).
+                    </div>
+                </div>
+
+                <!-- Запитання 3.4 -->
+                <div class="bg-white border-2 border-sky-100 shadow-sm rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-sky-600">•</span> Що називають ККД теплового двигуна?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-sky-50 min-h-[74px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-sky-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-sky-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">
+                            <i class="fa-solid fa-eye mr-2"></i> Показати відповідь
+                        </span>
+                    </button>
+                    <div class="hidden bg-sky-50 border-2 border-sky-300 text-sky-950 p-6 rounded-xl text-2xl font-bold leading-relaxed">
+                        <strong>Коефіцієнт корисної дії (ККД) теплового двигуна ($\eta$)</strong> — це фізична величина, яка характеризує економічність теплового двигуна й дорівнює відношенню корисної роботи двигуна ($A_{\text{кор}}$) до кількості теплоти, отриманої від нагрівника ($Q_{\text{повна}}$): $\eta = \frac{A_{\text{кор}}}{Q_{\text{повна}}} \cdot 100\%$.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЗАВДАННЯ 4–5 (Скріншот 2: Види теплових двигунів та такти ДВЗ) -->
+        <section id="sec-4-5" class="physics-board rounded-3xl p-6 md:p-10 w-full flex flex-col gap-8">
+            
+            <!-- Пункт 4 -->
+            <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-6 flex items-start gap-5">
+                <div class="w-12 h-12 rounded-xl bg-indigo-700 text-white font-black text-2xl flex items-center justify-center shrink-0">4</div>
+                <p class="text-2xl md:text-3xl font-bold text-indigo-950 leading-snug">
+                    Переглянь відеофрагмент. У разі потреби скористайся текстом на с. 53.
+                </p>
+            </div>
+
+            <!-- Пункт 5 -->
+            <div class="space-y-8">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 flex items-start gap-3">
+                    <span class="text-indigo-600">5.</span> Виконай завдання.
+                </h2>
+
+                <!-- Підпункт 5.1: Схема "Види теплових двигунів" -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 md:p-8 space-y-6">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900">
+                        5.1. Заповни схему, уписавши види теплових двигунів.
+                    </p>
+
+                    <!-- Точна інтерактивна блок-схема зі скріншота 2 -->
+                    <div class="bg-white border-2 border-slate-300 rounded-2xl p-6 overflow-x-auto">
+                        <div class="min-w-[680px] max-w-4xl mx-auto flex flex-col">
+                            <!-- Кореневий блок -->
+                            <div class="border-2 border-slate-800 bg-slate-100 px-6 py-3 rounded-lg font-black text-2xl text-slate-900 w-fit">
+                                Види теплових двигунів
+                            </div>
+
+                            <!-- Гілки від кореневого блоку -->
+                            <div class="ml-12 border-l-2 border-slate-800 pt-5 space-y-5">
+                                <!-- Рядок 1 + розгалуження на 2 підтипи (ДВЗ -> бензиновий та дизельний) -->
+                                <div class="flex items-center">
+                                    <div class="w-10 h-0.5 bg-slate-800 relative shrink-0">
+                                        <div class="absolute right-0 -top-1.5 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[10px] border-l-slate-800"></div>
+                                    </div>
+                                    <input type="text" id="sch-1" placeholder="1-й вид (напр. ДВЗ)..." class="border-2 border-slate-800 bg-sky-50 px-4 py-2.5 rounded-lg font-black text-xl text-sky-950 w-72 outline-none focus:bg-sky-100">
+                                    
+                                    <!-- Розвилка вправо на 2 стрілки -->
+                                    <div class="flex items-center">
+                                        <svg width="46" height="90" viewBox="0 0 46 90" class="shrink-0">
+                                            <line x1="0" y1="45" x2="40" y2="18" stroke="#1e293b" stroke-width="2"/>
+                                            <polygon points="45,15 35,16 39,23" fill="#1e293b"/>
+                                            <line x1="0" y1="45" x2="40" y2="72" stroke="#1e293b" stroke-width="2"/>
+                                            <polygon points="45,75 39,67 35,74" fill="#1e293b"/>
+                                        </svg>
+                                        <div class="flex flex-col gap-3">
+                                            <input type="text" id="sch-1a" placeholder="Підвид 1..." class="border-2 border-slate-800 bg-indigo-50 px-4 py-2 rounded-lg font-black text-xl text-indigo-950 w-56 outline-none focus:bg-indigo-100">
+                                            <input type="text" id="sch-1b" placeholder="Підвид 2..." class="border-2 border-slate-800 bg-indigo-50 px-4 py-2 rounded-lg font-black text-xl text-indigo-950 w-56 outline-none focus:bg-indigo-100">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Рядок 2 -->
+                                <div class="flex items-center">
+                                    <div class="w-10 h-0.5 bg-slate-800 relative shrink-0">
+                                        <div class="absolute right-0 -top-1.5 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[10px] border-l-slate-800"></div>
+                                    </div>
+                                    <input type="text" id="sch-2" placeholder="2-й вид..." class="border-2 border-slate-800 bg-sky-50 px-4 py-2.5 rounded-lg font-black text-xl text-sky-950 w-72 outline-none focus:bg-sky-100">
+                                </div>
+
+                                <!-- Рядок 3 -->
+                                <div class="flex items-center">
+                                    <div class="w-10 h-0.5 bg-slate-800 relative shrink-0">
+                                        <div class="absolute right-0 -top-1.5 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[10px] border-l-slate-800"></div>
+                                    </div>
+                                    <input type="text" id="sch-3" placeholder="3-й вид..." class="border-2 border-slate-800 bg-sky-50 px-4 py-2.5 rounded-lg font-black text-xl text-sky-950 w-72 outline-none focus:bg-sky-100">
+                                </div>
+
+                                <!-- Рядок 4 -->
+                                <div class="flex items-center">
+                                    <div class="w-10 h-0.5 bg-slate-800 relative shrink-0">
+                                        <div class="absolute right-0 -top-1.5 border-t-[6px] border-t-transparent border-b-[6px] border-b-transparent border-l-[10px] border-l-slate-800"></div>
+                                    </div>
+                                    <input type="text" id="sch-4" placeholder="4-й вид..." class="border-2 border-slate-800 bg-sky-50 px-4 py-2.5 rounded-lg font-black text-xl text-sky-950 w-72 outline-none focus:bg-sky-100">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="fillEnginesScheme()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xl px-7 py-3.5 rounded-xl shadow transition">
+                            <i class="fa-solid fa-check-double mr-2"></i> Заповнити схему видами двигунів
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Підпункт 5.2: Такти роботи ДВЗ -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 md:p-8 space-y-6">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900">
+                        5.2. Напиши назви тактів роботи двигуна внутрішнього згоряння (ДВЗ).
+                    </p>
+
+                    <!-- Векторний малюнок 4 циліндрів чотиритактного ДВЗ за зразком зі скріншота 2 -->
+                    <div class="bg-white border-2 border-slate-300 rounded-2xl p-5 overflow-x-auto">
+                        <svg viewBox="0 0 760 270" class="w-full min-w-[640px] max-w-4xl mx-auto h-auto">
+                            <!-- ТАКТ 1: Впуск -->
+                            <g transform="translate(30, 15)">
+                                <!-- Стрілка впуску зліва -->
+                                <polygon points="0,34 22,34 22,27 36,39 22,51 22,44 0,44" fill="#0284c7"/>
+                                <!-- Корпус циліндра -->
+                                <rect x="42" y="30" width="76" height="125" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+                                <!-- Камера з пальною сумішшю (блакитна) -->
+                                <rect x="45" y="33" width="70" height="45" fill="#7dd3fc"/>
+                                <!-- Впускний клапан відкритий (лівий), випускний закритий -->
+                                <line x1="62" y1="10" x2="62" y2="42" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="53" y1="42" x2="71" y2="42" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="98" y1="5" x2="98" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="89" y1="31" x2="107" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <!-- Свічка -->
+                                <rect x="76" y="4" width="8" height="26" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+                                <!-- Поршень -->
+                                <rect x="45" y="78" width="70" height="32" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                                <!-- Картер і колінвал -->
+                                <circle cx="80" cy="195" r="46" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+                                <line x1="80" y1="95" x2="64" y2="180" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+                                <circle cx="80" cy="195" r="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+                                <circle cx="64" cy="180" r="6" fill="#0f172a"/>
+                                <!-- Стрілка руху поршня вниз -->
+                                <line x1="56" y1="50" x2="56" y2="70" stroke="#0369a1" stroke-width="2.5"/>
+                                <polygon points="56,75 51,67 61,67" fill="#0369a1"/>
+                                <text x="80" y="258" text-anchor="middle" font-weight="900" font-size="18" fill="#0f172a">1</text>
+                            </g>
+
+                            <!-- ТАКТ 2: Стиснення -->
+                            <g transform="translate(215, 15)">
+                                <rect x="42" y="30" width="76" height="125" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+                                <!-- Стиснута суміш (синя) -->
+                                <rect x="45" y="33" width="70" height="24" fill="#3b82f6"/>
+                                <!-- Обидва клапани закриті -->
+                                <line x1="62" y1="5" x2="62" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="53" y1="31" x2="71" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="98" y1="5" x2="98" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="89" y1="31" x2="107" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <rect x="76" y="4" width="8" height="26" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+                                <!-- Поршень піднявся вгору -->
+                                <rect x="45" y="57" width="70" height="32" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                                <circle cx="80" cy="195" r="46" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+                                <line x1="80" y1="74" x2="94" y2="176" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+                                <circle cx="80" cy="195" r="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+                                <circle cx="94" cy="176" r="6" fill="#0f172a"/>
+                                <!-- Стрілка руху поршня вгору -->
+                                <line x1="56" y1="84" x2="56" y2="64" stroke="#1d4ed8" stroke-width="2.5"/>
+                                <polygon points="56,59 51,67 61,67" fill="#1d4ed8"/>
+                                <text x="80" y="258" text-anchor="middle" font-weight="900" font-size="18" fill="#0f172a">2</text>
+                            </g>
+
+                            <!-- ТАКТ 3: Робочий хід -->
+                            <g transform="translate(400, 15)">
+                                <rect x="42" y="30" width="76" height="125" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+                                <!-- Спалах палива (оранжево-червоний) -->
+                                <rect x="45" y="33" width="70" height="36" fill="#f97316"/>
+                                <polygon points="80,32 72,46 78,46 74,58 88,43 81,43" fill="#fef08a"/>
+                                <!-- Клапани закриті -->
+                                <line x1="62" y1="5" x2="62" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="53" y1="31" x2="71" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="98" y1="5" x2="98" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="89" y1="31" x2="107" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <rect x="76" y="4" width="8" height="26" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/>
+                                <!-- Поршень іде вниз -->
+                                <rect x="45" y="69" width="70" height="32" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                                <circle cx="80" cy="195" r="46" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+                                <line x1="80" y1="86" x2="98" y2="188" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+                                <circle cx="80" cy="195" r="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+                                <circle cx="98" cy="188" r="6" fill="#0f172a"/>
+                                <!-- Червона стрілка робочого ходу вниз -->
+                                <line x1="56" y1="73" x2="56" y2="95" stroke="#dc2626" stroke-width="3"/>
+                                <polygon points="56,100 51,91 61,91" fill="#dc2626"/>
+                                <text x="80" y="258" text-anchor="middle" font-weight="900" font-size="18" fill="#0f172a">3</text>
+                            </g>
+
+                            <!-- ТАКТ 4: Випуск -->
+                            <g transform="translate(585, 15)">
+                                <!-- Стрілка випуску справа -->
+                                <polygon points="124,34 146,34 146,27 160,39 146,51 146,44 124,44" fill="#ea580c"/>
+                                <rect x="42" y="30" width="76" height="125" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>
+                                <!-- Відпрацьовані гази -->
+                                <rect x="45" y="33" width="70" height="32" fill="#fdba74"/>
+                                <!-- Впускний закритий, випускний відкритий -->
+                                <line x1="62" y1="5" x2="62" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="53" y1="31" x2="71" y2="31" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="98" y1="10" x2="98" y2="42" stroke="#1e293b" stroke-width="4"/>
+                                <line x1="89" y1="42" x2="107" y2="42" stroke="#1e293b" stroke-width="4"/>
+                                <rect x="76" y="4" width="8" height="26" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+                                <!-- Поршень рухається вгору -->
+                                <rect x="45" y="65" width="70" height="32" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                                <circle cx="80" cy="195" r="46" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+                                <line x1="80" y1="82" x2="62" y2="188" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+                                <circle cx="80" cy="195" r="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+                                <circle cx="62" cy="188" r="6" fill="#0f172a"/>
+                                <!-- Стрілка руху поршня вгору -->
+                                <line x1="56" y1="92" x2="56" y2="70" stroke="#c2410c" stroke-width="2.5"/>
+                                <polygon points="56,65 51,73 61,73" fill="#c2410c"/>
+                                <text x="80" y="258" text-anchor="middle" font-weight="900" font-size="18" fill="#0f172a">4</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Поля 1 — ____  2 — ____  3 — ____  4 — ____ -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-2xl font-bold">
+                        <div class="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-300">
+                            <span>1 —</span>
+                            <input type="text" id="takt-name-1" placeholder="..." class="input-box w-full text-2xl">
+                        </div>
+                        <div class="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-300">
+                            <span>2 —</span>
+                            <input type="text" id="takt-name-2" placeholder="..." class="input-box w-full text-2xl">
+                        </div>
+                        <div class="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-300">
+                            <span>3 —</span>
+                            <input type="text" id="takt-name-3" placeholder="..." class="input-box w-full text-2xl">
+                        </div>
+                        <div class="flex items-center gap-2 bg-white p-3 rounded-xl border border-slate-300">
+                            <span>4 —</span>
+                            <input type="text" id="takt-name-4" placeholder="..." class="input-box w-full text-2xl">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="checkTaktNames()" class="bg-sky-600 hover:bg-sky-700 text-white font-black text-xl px-6 py-3 rounded-xl shadow transition">
+                            Перевірити назви тактів
+                        </button>
+                        <button onclick="fillTaktNames()" class="bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-6 py-3 rounded-xl shadow transition">
+                            Показати правильні назви
+                        </button>
+                    </div>
+
+                    <!-- Стислий опис кожного такту -->
+                    <div class="pt-4 border-t-2 border-slate-200 space-y-5">
+                        <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-play text-indigo-600 text-lg"></i> Запиши стисло, що відбувається на кожному такті роботи двигуна внутрішнього згоряння.
+                        </p>
+
+                        <!-- Такт 1 -->
+                        <div class="space-y-2">
+                            <p class="text-2xl font-black text-slate-800">Такт 1</p>
+                            <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-sky-50 min-h-[76px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-sky-400 transition">
+                                <span class="text-xl font-bold text-sky-800 bg-white/95 px-5 py-1.5 rounded-lg shadow-sm">Показати опис Такту 1 (Впуск)</span>
+                            </button>
+                            <div class="hidden bg-sky-50 border-2 border-sky-300 text-sky-950 p-5 rounded-xl text-2xl font-bold leading-relaxed">
+                                <strong>Такт 1 (Впуск):</strong> поршень рухається вниз, впускний клапан відкривається, і в циліндр засмоктується свіжа пальна суміш (або повітря в дизельному двигуні).
+                            </div>
+                        </div>
+
+                        <!-- Такт 2 -->
+                        <div class="space-y-2">
+                            <p class="text-2xl font-black text-slate-800">Такт 2</p>
+                            <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-sky-50 min-h-[76px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-sky-400 transition">
+                                <span class="text-xl font-bold text-sky-800 bg-white/95 px-5 py-1.5 rounded-lg shadow-sm">Показати опис Такту 2 (Стиснення)</span>
+                            </button>
+                            <div class="hidden bg-sky-50 border-2 border-sky-300 text-sky-950 p-5 rounded-xl text-2xl font-bold leading-relaxed">
+                                <strong>Такт 2 (Стиснення):</strong> обидва клапани закриті, поршень рухається вгору й стискає пальну суміш (унаслідок чого її тиск і температура різко зростають). Наприкінці такту свічка запалює суміш іскрою (у дизельному — впорскується пальне).
+                            </div>
+                        </div>
+
+                        <!-- Такт 3 -->
+                        <div class="space-y-2">
+                            <p class="text-2xl font-black text-slate-800">Такт 3</p>
+                            <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-sky-50 min-h-[76px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-sky-400 transition">
+                                <span class="text-xl font-bold text-sky-800 bg-white/95 px-5 py-1.5 rounded-lg shadow-sm">Показати опис Такту 3 (Робочий хід)</span>
+                            </button>
+                            <div class="hidden bg-amber-50 border-2 border-amber-400 text-amber-950 p-5 rounded-xl text-2xl font-bold leading-relaxed">
+                                <strong>Такт 3 (Робочий хід):</strong> пальна суміш миттєво згоряє, утворюються розжарені гази під високим тиском, які розширюються, штовхають поршень униз і виконують корисну механічну роботу (обертають колінчастий вал).
+                            </div>
+                        </div>
+
+                        <!-- Такт 4 -->
+                        <div class="space-y-2">
+                            <p class="text-2xl font-black text-slate-800">Такт 4</p>
+                            <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-sky-50 min-h-[76px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-sky-400 transition">
+                                <span class="text-xl font-bold text-sky-800 bg-white/95 px-5 py-1.5 rounded-lg shadow-sm">Показати опис Такту 4 (Випуск)</span>
+                            </button>
+                            <div class="hidden bg-sky-50 border-2 border-sky-300 text-sky-950 p-5 rounded-xl text-2xl font-bold leading-relaxed">
+                                <strong>Такт 4 (Випуск):</strong> відкривається випускний клапан, поршень рухається вгору й виштовхує відпрацьовані гази з циліндра в атмосферу через вихлопну трубу.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЗАВДАННЯ 6–7 (Скріншот 3: Будова турбіни та «Запам’ятовую ефективно») -->
+        <section id="sec-6-7" class="physics-board rounded-3xl p-6 md:p-10 w-full flex flex-col gap-8">
+            
+            <!-- Завдання 6 -->
+            <div class="space-y-6">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 flex items-start gap-3">
+                    <span class="text-amber-600">6.</span> Напиши назви частин найпростішої парової або газової турбіни.
+                </h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Векторний малюнок турбіни з позначеннями 1, 2, 3, 4 за зразком зі скріншота 3 -->
+                    <div class="lg:col-span-5 bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col items-center">
+                        <svg viewBox="0 0 320 260" class="w-full max-w-[300px] h-auto">
+                            <!-- Вал турбіни (4) -->
+                            <rect x="35" y="122" width="240" height="16" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+                            <!-- Диск ротора з лопатями (1 і 2) -->
+                            <ellipse cx="165" cy="130" rx="44" ry="88" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/>
+                            <ellipse cx="158" cy="130" rx="34" ry="70" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                            <!-- Лопаті по колу -->
+                            <g stroke="#334155" stroke-width="2">
+                                <line x1="158" y1="60" x2="165" y2="42"/>
+                                <line x1="175" y1="66" x2="184" y2="48"/>
+                                <line x1="188" y1="84" x2="199" y2="70"/>
+                                <line x1="192" y1="110" x2="207" y2="104"/>
+                                <line x1="192" y1="145" x2="207" y2="152"/>
+                                <line x1="186" y1="176" x2="198" y2="190"/>
+                                <line x1="170" y1="196" x2="178" y2="214"/>
+                                <line x1="152" y1="198" x2="156" y2="218"/>
+                            </g>
+                            <!-- Сопло (3), через яке подається пара/газ на лопаті -->
+                            <polygon points="105,48 122,42 152,96 140,104" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Стрілки потоку пари -->
+                            <line x1="90" y1="22" x2="108" y2="42" stroke="#0284c7" stroke-width="3"/>
+                            <polygon points="112,46 102,42 109,35" fill="#0284c7"/>
+                            <line x1="195" y1="100" x2="235" y2="100" stroke="#0284c7" stroke-width="2.5"/>
+                            <polygon points="242,100 232,96 232,104" fill="#0284c7"/>
+                            <line x1="198" y1="125" x2="240" y2="125" stroke="#0284c7" stroke-width="2.5"/>
+                            <polygon points="247,125 237,121 237,129" fill="#0284c7"/>
+                            <line x1="195" y1="152" x2="235" y2="152" stroke="#0284c7" stroke-width="2.5"/>
+                            <polygon points="242,152 232,148 232,156" fill="#0284c7"/>
+                            <!-- Стрілка обертання валу -->
+                            <path d="M248,96 A24,34 0 1,1 248,164" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                            <polygon points="248,164 254,154 242,156" fill="#1e293b"/>
+
+                            <!-- Виноски 1, 2, 3, 4 -->
+                            <line x1="145" y1="75" x2="95" y2="75" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="76" y="81" font-weight="900" font-size="20" fill="#0f172a">1</text>
+
+                            <line x1="198" y1="175" x2="255" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="262" y="203" font-weight="900" font-size="20" fill="#0f172a">2</text>
+
+                            <line x1="130" y1="95" x2="95" y2="185" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="78" y="203" font-weight="900" font-size="20" fill="#0f172a">3</text>
+
+                            <line x1="55" y1="138" x2="32" y2="165" stroke="#0f172a" stroke-width="1.8"/>
+                            <text x="15" y="178" font-weight="900" font-size="20" fill="#0f172a">4</text>
+                        </svg>
+                    </div>
+
+                    <!-- Позначення частин 1–4 -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <button onclick="revealBlock(this)" class="w-full notebook-grid bg-slate-50 hover:bg-amber-50 min-h-[190px] rounded-2xl flex items-center justify-center cursor-pointer border-2 border-dashed border-amber-400 transition p-4">
+                            <span class="text-xl md:text-2xl font-bold text-amber-900 bg-white px-6 py-3 rounded-xl shadow-sm text-center">
+                                <i class="fa-solid fa-eye mr-2"></i> Показати назви частин турбіни (1–4)
+                            </span>
+                        </button>
+                        <div class="hidden bg-amber-50 border-2 border-amber-400 text-amber-950 p-6 rounded-2xl text-2xl font-bold leading-relaxed space-y-2">
+                            <p><strong>1</strong> — диск (ротор турбіни);</p>
+                            <p><strong>2</strong> — лопаті (закріплені по ободу диска);</p>
+                            <p><strong>3</strong> — сопло (через яке подаються струмені пари або газу);</p>
+                            <p><strong>4</strong> — вал турбіни.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Текст з пропусками у Завданні 6 -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 md:p-8 space-y-5 text-2xl md:text-3xl font-bold text-slate-900 leading-relaxed">
+                    <p class="text-indigo-900 font-extrabold flex items-center gap-2">
+                        <i class="fa-solid fa-play text-amber-600 text-lg"></i> Упиши пропущене. Прочитай утворений текст.
+                    </p>
+                    <p>
+                        У парових турбінах енергія, яка виділяється під час <input type="text" id="turb-1" placeholder="..." class="input-box w-64 text-2xl">, витрачається на утворення <input type="text" id="turb-2" placeholder="..." class="input-box w-56 text-2xl"> та її нагрівання. Струмені пари під високим тиском виходять із <input type="text" id="turb-3" placeholder="..." class="input-box w-56 text-2xl">, потрапляють на лопаті, закріплені на диску, який розміщений на валу турбіни. Під дією пари диск на валу <input type="text" id="turb-4" placeholder="..." class="input-box w-60 text-2xl">. Так пара виконує <input type="text" id="turb-5" placeholder="..." class="input-box w-64 text-2xl">.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="checkTurbineText()" class="bg-amber-600 hover:bg-amber-700 text-white font-black text-xl px-7 py-3.5 rounded-xl shadow transition">
+                            Перевірити текст
+                        </button>
+                        <button onclick="fillTurbineText()" class="bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-7 py-3.5 rounded-xl shadow transition">
+                            Заповнити пропущені слова
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Завдання 7: Запам'ятовую ефективно (подвійна рамка зі скріншота 3) -->
+            <div class="space-y-5">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 flex items-start gap-3">
+                    <span class="text-amber-600">7.</span> Вивчи інформацію за методикою «Запам’ятовую ефективно».
+                </h2>
+
+                <div class="border-4 border-double border-slate-800 rounded-3xl p-6 md:p-10 bg-white space-y-5 text-2xl md:text-3xl font-bold text-slate-900 leading-relaxed shadow-inner">
+                    <p>
+                        <strong>1. До теплових двигунів належать парова та газова турбіни, реактивні двигуни, двигун внутрішнього згоряння (дизельний та бензиновий), парова машина.</strong>
+                    </p>
+                    <p class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 text-amber-950">
+                        <strong>2. Робочий цикл чотиритактного двигуна внутрішнього згоряння складається із чотирьох тактів: впуску, стиснення, робочого ходу, випуску.</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЗАВДАННЯ 8–10 (Скріншот 3 і 4: Запитання та екологічні проблеми) -->
+        <section id="sec-8-10" class="physics-board rounded-3xl p-6 md:p-10 w-full flex flex-col gap-8">
+            
+            <!-- Завдання 8 -->
+            <div class="space-y-6">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 flex items-start gap-3">
+                    <span class="text-emerald-600">8.</span> Дай відповіді на запитання та виконай завдання.
+                </h2>
+
+                <!-- 8.1 -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-emerald-600">•</span> Чому двигун внутрішнього згоряння має таку назву?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-emerald-50 min-h-[70px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-emerald-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-emerald-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">Показати відповідь</span>
+                    </button>
+                    <div class="hidden bg-emerald-50 border-2 border-emerald-400 text-emerald-950 p-5 rounded-xl text-2xl font-bold">
+                        Тому що паливо згоряє <strong>безпосередньо всередині самого двигуна</strong> (у робочих циліндрах), а не в окремій топці зовні.
+                    </div>
+                </div>
+
+                <!-- 8.2 -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-emerald-600">•</span> Чому в потужних двигунах внутрішнього згоряння використовують водяне охолодження, а не повітряне?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-emerald-50 min-h-[70px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-emerald-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-emerald-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">Показати відповідь</span>
+                    </button>
+                    <div class="hidden bg-emerald-50 border-2 border-emerald-400 text-emerald-950 p-5 rounded-xl text-2xl font-bold">
+                        Вода має значно <strong>більшу питому теплоємність</strong> ($4\,200\ \frac{\text{Дж}}{\text{кг}\cdot^\circ\text{C}}$) і кращу теплопровідність, ніж повітря, тому вона здатна набагато ефективніше відводити велику кількість теплоти й запобігати перегріванню циліндрів.
+                    </div>
+                </div>
+
+                <!-- 8.3 -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-emerald-600">•</span> Чому в дизельному двигуні внутрішнього згоряння під час стиснення температура пальної суміші підвищується?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-emerald-50 min-h-[70px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-emerald-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-emerald-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">Показати відповідь</span>
+                    </button>
+                    <div class="hidden bg-emerald-50 border-2 border-emerald-400 text-emerald-950 p-5 rounded-xl text-2xl font-bold">
+                        Тому що над газом (повітрям у циліндрі) <strong>виконується механічна робота</strong> під час швидкого стиснення поршнем, унаслідок чого внутрішня енергія газу зростає і його температура підвищується до $500\text{–}700\ ^\circ\text{C}$ (достатньої для самозаймання дизельного пального).
+                    </div>
+                </div>
+
+                <!-- 8.4 -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-emerald-600">•</span> Які перетворення енергії відбуваються під час роботи парової турбіни?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-emerald-50 min-h-[70px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-emerald-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-emerald-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">Показати відповідь</span>
+                    </button>
+                    <div class="hidden bg-emerald-50 border-2 border-emerald-400 text-emerald-950 p-5 rounded-xl text-2xl font-bold">
+                        <strong>Хімічна (внутрішня) енергія палива</strong> під час згоряння перетворюється на <strong>внутрішню енергію водяної пари</strong> $\rightarrow$ <strong>кінетичну енергію струменя пари</strong> $\rightarrow$ <strong>механічну енергію обертання</strong> ротора (вала) турбіни.
+                    </div>
+                </div>
+
+                <!-- 8.5 -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-emerald-600">•</span> Чому в паровій турбіні температура відпрацьованої пари нижча за температуру пари, що подається на лопаті турбіни?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-emerald-50 min-h-[70px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-emerald-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-emerald-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">Показати відповідь</span>
+                    </button>
+                    <div class="hidden bg-emerald-50 border-2 border-emerald-400 text-emerald-950 p-5 rounded-xl text-2xl font-bold">
+                        Тому що пара під час розширення та тиску на лопаті <strong>виконує механічну роботу за рахунок зменшення своєї внутрішньої енергії</strong>, а отже, її температура знижується.
+                    </div>
+                </div>
+
+                <!-- 8.6: Приклади використання теплових двигунів (з 3 ілюстраціями: газонокосарка, трактор, автобуси) -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 md:p-8 space-y-5">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-emerald-600">•</span> Наведи приклади використання теплових двигунів. Скористайся поданими світлинами на с. 37 та додатковими джерелами інформації.
+                    </p>
+
+                    <!-- Векторні картки за зразком 3 світлин зі скріншота 4 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Картка 1: Газонокосарка -->
+                        <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col items-center">
+                            <svg viewBox="0 0 260 155" class="w-full h-auto rounded-xl">
+                                <rect width="260" height="90" fill="#bbf7d0"/>
+                                <rect y="90" width="260" height="65" fill="#22c55e"/>
+                                <!-- Корпус газонокосарки -->
+                                <rect x="65" y="75" width="95" height="32" rx="10" fill="#ea580c" stroke="#1e293b" stroke-width="2"/>
+                                <rect x="85" y="55" width="52" height="22" rx="6" fill="#1e293b"/>
+                                <!-- Ручка -->
+                                <line x1="155" y1="82" x2="210" y2="25" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                                <!-- Колеса -->
+                                <circle cx="82" cy="108" r="14" fill="#1e293b"/>
+                                <circle cx="82" cy="108" r="6" fill="#cbd5e1"/>
+                                <circle cx="145" cy="104" r="18" fill="#1e293b"/>
+                                <circle cx="145" cy="104" r="8" fill="#cbd5e1"/>
+                            </svg>
+                            <span class="mt-2 font-black text-xl text-slate-800">Садова техніка (газонокосарка)</span>
+                        </div>
+
+                        <!-- Картка 2: Трактор у полі -->
+                        <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col items-center">
+                            <svg viewBox="0 0 260 155" class="w-full h-auto rounded-xl">
+                                <rect width="260" height="95" fill="#7dd3fc"/>
+                                <rect y="95" width="260" height="60" fill="#78350f"/>
+                                <!-- Кабіна та капот трактора -->
+                                <rect x="95" y="45" width="42" height="45" fill="#dc2626" stroke="#1e293b" stroke-width="2"/>
+                                <rect x="101" y="51" width="30" height="22" fill="#e0f2fe"/>
+                                <rect x="65" y="64" width="32" height="26" fill="#dc2626" stroke="#1e293b" stroke-width="2"/>
+                                <line x1="75" y1="64" x2="75" y2="46" stroke="#1e293b" stroke-width="4"/>
+                                <!-- Колеса -->
+                                <circle cx="76" cy="96" r="13" fill="#0f172a"/>
+                                <circle cx="126" cy="92" r="20" fill="#0f172a"/>
+                                <circle cx="126" cy="92" r="9" fill="#94a3b8"/>
+                            </svg>
+                            <span class="mt-2 font-black text-xl text-slate-800">Сільгосптехніка (трактор)</span>
+                        </div>
+
+                        <!-- Картка 3: Автобус -->
+                        <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col items-center">
+                            <svg viewBox="0 0 260 155" class="w-full h-auto rounded-xl">
+                                <rect width="260" height="105" fill="#e0f2fe"/>
+                                <rect y="105" width="260" height="50" fill="#94a3b8"/>
+                                <!-- Автобус -->
+                                <rect x="35" y="48" width="185" height="56" rx="10" fill="#fef3c7" stroke="#334155" stroke-width="2"/>
+                                <rect x="44" y="56" width="166" height="24" rx="4" fill="#38bdf8"/>
+                                <circle cx="74" cy="106" r="13" fill="#1e293b"/>
+                                <circle cx="182" cy="106" r="13" fill="#1e293b"/>
+                            </svg>
+                            <span class="mt-2 font-black text-xl text-slate-800">Пасажирський транспорт (автобус)</span>
+                        </div>
+                    </div>
+
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-emerald-50 min-h-[70px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-emerald-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-emerald-800 bg-white px-6 py-2 rounded-lg shadow-sm">Показати повну відповідь</span>
+                    </button>
+                    <div class="hidden bg-emerald-50 border-2 border-emerald-400 text-emerald-950 p-5 rounded-xl text-2xl font-bold leading-relaxed">
+                        Теплові двигуни застосовують у <strong>транспорті</strong> (автомобілі, автобуси, мотоцикли, тепловози, кораблі, літаки), <strong>сільськогосподарській та будівельній техніці</strong> (трактори, комбайни, екскаватори), <strong>побутовій та садовій техніці</strong> (газонокосарки, бензопили, генератори), на <strong>теплових і атомних електростанціях</strong> (парові турбіни), а також у <strong>космонавтиці й авіації</strong> (реактивні двигуни).
+                    </div>
+                </div>
+
+                <!-- 8.7: Забруднення атмосфери (з 5 ілюстраціями зі скріншота 4) -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 md:p-8 space-y-5">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-rose-600">•</span> Під час експлуатації теплових машин забруднюється атмосфера. Якими речовинами? У разі потреби скористайся додатковими джерелами інформації.
+                    </p>
+
+                    <!-- Векторні ілюстрації джерел забруднення за зразком 5 світлин зі скріншота 4 -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                        <div class="bg-slate-800 text-white rounded-xl p-3 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-car-side text-3xl text-amber-400 mb-2"></i>
+                            <span class="font-bold text-base">Вихлопні гази авто</span>
+                        </div>
+                        <div class="bg-slate-800 text-white rounded-xl p-3 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-industry text-3xl text-slate-300 mb-2"></i>
+                            <span class="font-bold text-base">Дим ТЕС і заводів</span>
+                        </div>
+                        <div class="bg-slate-800 text-white rounded-xl p-3 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-train text-3xl text-orange-400 mb-2"></i>
+                            <span class="font-bold text-base">Тепловози та паровози</span>
+                        </div>
+                        <div class="bg-slate-800 text-white rounded-xl p-3 flex flex-col items-center text-center">
+                            <i class="fa-solid fa-jet-fighter text-3xl text-sky-400 mb-2"></i>
+                            <span class="font-bold text-base">Авіація</span>
+                        </div>
+                        <div class="bg-slate-800 text-white rounded-xl p-3 flex flex-col items-center text-center col-span-2 sm:col-span-1">
+                            <i class="fa-solid fa-ship text-3xl text-cyan-300 mb-2"></i>
+                            <span class="font-bold text-base">Морський транспорт</span>
+                        </div>
+                    </div>
+
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-rose-50 min-h-[74px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-rose-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-rose-800 bg-white px-6 py-2 rounded-lg shadow-sm">Показати речовини-забруднювачі атмосфери</span>
+                    </button>
+                    <div class="hidden bg-rose-50 border-2 border-rose-300 text-rose-950 p-5 rounded-xl text-2xl font-bold leading-relaxed">
+                        Під час згоряння палива в атмосферу потрапляють: <strong>вуглекислий газ ($\text{CO}_2$)</strong>, токсичний <strong>чадний газ ($\text{CO}$)</strong>, <strong>оксиди Сульфуру ($\text{SO}_2$)</strong> та <strong>оксиди Нітрогену ($\text{NO}_x$)</strong> (які спричиняють кислотні дощі), <strong>сажа (частинки вуглецю)</strong>, вуглеводні та сполуки важких металів.
+                    </div>
+                </div>
+
+                <!-- 8.8: Як запобігти забрудненню атмосфери? -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-start gap-3">
+                        <span class="text-3xl text-emerald-600">•</span> Як запобігти забрудненню атмосфери?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-emerald-50 min-h-[74px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-emerald-400 transition">
+                        <span class="text-xl md:text-2xl font-bold text-emerald-800 bg-white/95 px-6 py-2 rounded-lg shadow-sm">Показати шляхи захисту атмосфери</span>
+                    </button>
+                    <div class="hidden bg-emerald-50 border-2 border-emerald-400 text-emerald-950 p-5 rounded-xl text-2xl font-bold leading-relaxed">
+                        1) Установлювати каталітичні нейтралізатори вихлопних газів та сучасні фільтри на ТЕС і заводах; <br>
+                        2) переходити на екологічно чисті види палива (водень, біопаливо, стиснений природний газ) та електротранспорт; <br>
+                        3) підвищувати ККД двигунів; <br>
+                        4) використовувати відновлювані джерела енергії (сонячну, вітрову, гідроенергію) та озеленювати міста.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Завдання 9: Поміркуй! (Скріншот 4) -->
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 class="text-3xl md:text-4xl font-black text-amber-950 flex items-start gap-3">
+                    <span class="w-11 h-11 rounded-xl bg-amber-600 text-white font-black text-2xl flex items-center justify-center shrink-0">9</span>
+                    <span>Поміркуй.</span>
+                </h2>
+
+                <!-- Підпункт 9.1 -->
+                <div class="bg-white border-2 border-amber-200 rounded-2xl p-5 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-snug flex items-start gap-3">
+                        <span class="text-3xl text-amber-600">•</span>
+                        Теплові машини здебільшого використовують природне паливо. Запаси вугілля, нафти, природного газу є обмеженими (невідновлюваними). Що це означає?
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-amber-50/50 hover:bg-amber-100 min-h-[70px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-amber-400 transition">
+                        <span class="text-xl font-bold text-amber-900 bg-white px-5 py-1.5 rounded-lg shadow-sm">Показати пояснення</span>
+                    </button>
+                    <div class="hidden bg-amber-50 border-2 border-amber-300 text-amber-950 p-5 rounded-xl text-2xl font-bold leading-relaxed">
+                        Це означає, що корисні копалини утворювалися в надрах Землі мільйони років, а людство видобуває та спалює їх значно швидше. Якщо не змінити підхід, їхні запаси у найближчі десятиліття чи століття <strong>повністю вичерпаються</strong>, що призведе до глобальної енергетичної кризи.
+                    </div>
+                </div>
+
+                <!-- Підпункт 9.2 -->
+                <div class="bg-white border-2 border-amber-200 rounded-2xl p-5 space-y-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-snug flex items-start gap-3">
+                        <span class="text-3xl text-amber-600">•</span>
+                        Уникнути енергетичної кризи в майбутньому можна трьома основними способами: 1) економити природні ресурси; 2) використовувати альтернативні джерела енергії; 3) упроваджувати новітні технології. Як їх можна реалізувати? Наведи приклади.
+                    </p>
+                    <button onclick="revealBlock(this)" class="w-full notebook-grid bg-amber-50/50 hover:bg-amber-100 min-h-[70px] rounded-xl flex items-center justify-center cursor-pointer border-2 border-dashed border-amber-400 transition">
+                        <span class="text-xl font-bold text-amber-900 bg-white px-5 py-1.5 rounded-lg shadow-sm">Показати приклади реалізації</span>
+                    </button>
+                    <div class="hidden bg-amber-50 border-2 border-amber-300 text-amber-950 p-5 rounded-xl text-2xl font-bold leading-relaxed space-y-2">
+                        <p><strong>1) Економія ресурсів:</strong> утеплення будинків, використання енергоощадних приладів, розвиток громадського електротранспорту та велоінфраструктури.</p>
+                        <p><strong>2) Альтернативні джерела енергії:</strong> будівництво сонячних (СЕС), вітрових (ВЕС), геотермальних електростанцій, використання біогазу та енергії припливів.</p>
+                        <p><strong>3) Новітні технології:</strong> створення гібридних та водневих двигунів, термоядерний синтез, «розумні» енергомережі та сучасні акумулятори енергії.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Завдання 10: Переваги електромобіля над автомобілем із ДВЗ (Скріншот 4) -->
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 flex items-center gap-3">
+                    <span class="border-2 border-slate-800 rounded-lg px-2.5 py-0.5 bg-white text-2xl">10</span> Напиши переваги електромобіля над автомобілем із ДВЗ.
+                </h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-8">
+                        <button onclick="revealBlock(this)" class="w-full notebook-grid bg-white hover:bg-emerald-50 min-h-[190px] rounded-2xl flex items-center justify-center cursor-pointer border-2 border-dashed border-emerald-400 transition p-4">
+                            <span class="text-xl md:text-2xl font-bold text-emerald-800 bg-white/95 px-6 py-3 rounded-xl shadow-sm text-center">
+                                <i class="fa-solid fa-charging-station mr-2"></i> Показати переваги електромобіля
+                            </span>
+                        </button>
+                        <div class="hidden bg-emerald-50 border-2 border-emerald-400 text-emerald-950 p-6 rounded-2xl text-2xl font-bold leading-relaxed">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li><strong>Екологічність:</strong> відсутність шкідливих вихлопних газів під час руху (нульові викиди в атмосферу міста).</li>
+                                <li><strong>Високий ККД електродвигуна ($85\text{–}95\%$)</strong> порівняно з ДВЗ ($25\text{–}40\%$).</li>
+                                <li><strong>Безшумність роботи</strong> та відсутність вібрацій.</li>
+                                <li><strong>Дешевша експлуатація:</strong> вартість зарядки електроенергією нижча за вартість бензину чи дизелю; простіша конструкція (не потрібно міняти моторну оливу, свічки запалювання, фільтри палива).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Векторна ілюстрація: електромобіль на зарядці та авто із ДВЗ за зразком зі скріншота 4 -->
+                    <div class="lg:col-span-4 bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col items-center gap-4">
+                        <svg viewBox="0 0 280 210" class="w-full max-w-[260px] h-auto">
+                            <!-- Електромобіль + зарядна станція (зверху) -->
+                            <g transform="translate(10, 10)">
+                                <path d="M15,75 L15,48 L48,18 L120,18 L145,48 L155,75 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+                                <polygon points="52,24 115,24 134,46 42,46" fill="#38bdf8"/>
+                                <circle cx="44" cy="75" r="15" fill="#1e293b"/>
+                                <circle cx="44" cy="75" r="7" fill="#cbd5e1"/>
+                                <circle cx="124" cy="75" r="15" fill="#1e293b"/>
+                                <circle cx="124" cy="75" r="7" fill="#cbd5e1"/>
+                                <!-- Зарядна станція справа -->
+                                <rect x="205" y="15" width="32" height="65" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+                                <rect x="211" y="23" width="20" height="14" rx="2" fill="#22c55e"/>
+                                <path d="M152,58 Q180,82 205,52" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+                            </g>
+
+                            <!-- Седан із ДВЗ (знизу) -->
+                            <g transform="translate(10, 112)">
+                                <path d="M12,72 L12,46 L42,20 L145,20 L175,44 L215,48 L215,72 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.5"/>
+                                <polygon points="48,26 140,26 164,44 38,44" fill="#334155"/>
+                                <circle cx="52" cy="72" r="16" fill="#0f172a"/>
+                                <circle cx="52" cy="72" r="8" fill="#e2e8f0"/>
+                                <circle cx="176" cy="72" r="16" fill="#0f172a"/>
+                                <circle cx="176" cy="72" r="8" fill="#e2e8f0"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЗАВДАННЯ 11: РОЗВ'ЯЗУВАННЯ ЗАДАЧ 11.1–11.2 (Скріншот 5) -->
+        <section id="sec-11" class="physics-board rounded-3xl p-6 md:p-10 w-full flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-100 pb-4">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900 flex items-start gap-3">
+                    <span class="text-rose-600">11.</span> Розв’яжи задачі.
+                </h2>
+                <span class="bg-rose-100 text-rose-900 font-extrabold px-4 py-1.5 rounded-full text-base md:text-lg">
+                    Обери задачу на панелі нижче
+                </span>
+            </div>
+
+            <!-- Перемикач слайдів задач 11.1 – 11.2 -->
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="switchTaskSlide('slide-111', this)" class="task-slide-btn active bg-rose-600 text-white border-2 border-rose-600 font-black text-xl md:text-2xl py-3.5 px-4 rounded-2xl shadow-sm transition">
+                    Задача 11.1
+                </button>
+                <button onclick="switchTaskSlide('slide-112', this)" class="task-slide-btn bg-white hover:bg-rose-50 text-slate-800 border-2 border-slate-300 font-black text-xl md:text-2xl py-3.5 px-4 rounded-2xl transition">
+                    Задача 11.2
+                </button>
+            </div>
+
+            <!-- СЛАЙД ЗАДАЧІ 11.1 -->
+            <div id="slide-111" class="task-slide-panel bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-relaxed">
+                        11.1. Яку масу бензину витрачає за $1\ \text{год}$ двигун мотоцикла потужністю $6\ \text{кВт}$, якщо його ККД дорівнює $20\%$?
+                    </p>
+                    <div class="bg-amber-50 border-2 border-amber-300 text-amber-950 px-4 py-2 rounded-xl text-lg md:text-xl font-bold">
+                        Табличне значення: питома теплота згоряння бензину $q = 46\ \frac{\text{МДж}}{\text{кг}}$
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 bg-white p-5 rounded-2xl border border-slate-300 text-2xl font-bold">
+                    <span>Відповідь: $m \approx$</span>
+                    <input type="number" step="0.05" id="ans-111" placeholder="..." class="input-box w-40 md:w-48 text-3xl">
+                    <span>$\text{кг}$</span>
+                    <div class="flex flex-wrap gap-3 ml-auto">
+                        <button onclick="checkTask('ans-111', 2.35, 'sol-111')" class="btn-interactive bg-sky-600 hover:bg-sky-700 text-white font-black text-xl px-6 py-3 rounded-xl shadow">
+                            Перевірити
+                        </button>
+                        <button onclick="toggleSolution('sol-111')" class="btn-interactive bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-6 py-3 rounded-xl shadow">
+                            <i class="fa-solid fa-file-pen mr-2"></i> Повне розв’язання
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Повне розв'язання 11.1 -->
+                <div id="sol-111" class="hidden bg-white border-2 border-sky-400 rounded-2xl p-6 md:p-8 text-2xl font-bold shadow-md">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-4">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="space-y-2">
+                                    <p class="text-sky-700 font-black border-b border-slate-300 pb-1">Дано:</p>
+                                    <p>$t = 1\ \text{год}$</p>
+                                    <p>$N = 6\ \text{кВт}$</p>
+                                    <p>$\eta = 20\%$</p>
+                                    <p>$q = 46\ \frac{\text{МДж}}{\text{кг}}$</p>
+                                </div>
+                                <div class="space-y-2 border-l border-slate-300 pl-3">
+                                    <p class="text-indigo-700 font-black border-b border-slate-300 pb-1">СІ:</p>
+                                    <p>$3\,600\ \text{с}$</p>
+                                    <p>$6\,000\ \text{Вт}$</p>
+                                    <p>$0,2$</p>
+                                    <p>$4,6 \cdot 10^7\ \frac{\text{Дж}}{\text{кг}}$</p>
+                                </div>
+                            </div>
+                            <div class="border-t-2 border-slate-400 pt-3">
+                                <p>$m - ?$</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-3">
+                            <p class="text-sky-700 font-black">Розв’язання:</p>
+                            <p>1) Корисна робота двигуна за час $t$: $A_{\text{кор}} = N \cdot t = 6\,000\ \text{Вт} \cdot 3\,600\ \text{с} = 2,16 \cdot 10^7\ \text{Дж}$.</p>
+                            <p>2) Повна теплота від згоряння бензину: $Q_{\text{повна}} = q \cdot m$.</p>
+                            <p>3) Із формули ККД $\eta = \frac{A_{\text{кор}}}{Q_{\text{повна}}} = \frac{N \cdot t}{q \cdot m}$ виразимо масу бензину:</p>
+                            <p class="pl-4">$m = \frac{N \cdot t}{\eta \cdot q} = \frac{2,16 \cdot 10^7\ \text{Дж}}{0,2 \cdot 4,6 \cdot 10^7\ \frac{\text{Дж}}{\text{кг}}} = \frac{2,16}{0,92} \approx 2,35\ \text{кг}$.</p>
+                            <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 mt-4 text-emerald-900 font-black">
+                                Відповідь: $m \approx 2,35\ \text{кг}$.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СЛАЙД ЗАДАЧІ 11.2 -->
+            <div id="slide-112" class="task-slide-panel hidden bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 md:p-8 space-y-6">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <p class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-relaxed">
+                        11.2. Автомобіль, рухаючись із середньою швидкістю $144\ \frac{\text{км}}{\text{год}}$, витрачає $16\ \text{кг}$ дизельного пального на $200\ \text{км}$ шляху. Чому дорівнює потужність двигуна, якщо його ККД становить $30\%$?
+                    </p>
+                    <div class="bg-amber-50 border-2 border-amber-300 text-amber-950 px-4 py-2 rounded-xl text-lg md:text-xl font-bold">
+                        Табличне значення: питома теплота згоряння дизельного пального $q = 42\ \frac{\text{МДж}}{\text{кг}}$
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4 bg-white p-5 rounded-2xl border border-slate-300 text-2xl font-bold">
+                    <span>Відповідь: $N =$</span>
+                    <input type="number" step="0.1" id="ans-112" placeholder="..." class="input-box w-40 md:w-48 text-3xl">
+                    <span>$\text{кВт}$</span>
+                    <div class="flex flex-wrap gap-3 ml-auto">
+                        <button onclick="checkTask('ans-112', 40.32, 'sol-112')" class="btn-interactive bg-sky-600 hover:bg-sky-700 text-white font-black text-xl px-6 py-3 rounded-xl shadow">
+                            Перевірити
+                        </button>
+                        <button onclick="toggleSolution('sol-112')" class="btn-interactive bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-6 py-3 rounded-xl shadow">
+                            <i class="fa-solid fa-file-pen mr-2"></i> Повне розв’язання
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Повне розв'язання 11.2 -->
+                <div id="sol-112" class="hidden bg-white border-2 border-sky-400 rounded-2xl p-6 md:p-8 text-2xl font-bold shadow-md">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-slate-400 pr-4 space-y-4">
+                            <div class="grid grid-cols-2 gap-2 text-xl md:text-2xl">
+                                <div class="space-y-2">
+                                    <p class="text-sky-700 font-black border-b border-slate-300 pb-1">Дано:</p>
+                                    <p>$v = 144\ \frac{\text{км}}{\text{год}}$</p>
+                                    <p>$m = 16\ \text{кг}$</p>
+                                    <p>$l = 200\ \text{км}$</p>
+                                    <p>$\eta = 30\%$</p>
+                                    <p>$q = 42\ \frac{\text{МДж}}{\text{кг}}$</p>
+                                </div>
+                                <div class="space-y-2 border-l border-slate-300 pl-3">
+                                    <p class="text-indigo-700 font-black border-b border-slate-300 pb-1">СІ:</p>
+                                    <p>$40\ \frac{\text{м}}{\text{с}}$</p>
+                                    <p>$16\ \text{кг}$</p>
+                                    <p>$200\,000\ \text{м}$</p>
+                                    <p>$0,3$</p>
+                                    <p>$4,2 \cdot 10^7\ \frac{\text{Дж}}{\text{кг}}$</p>
+                                </div>
+                            </div>
+                            <div class="border-t-2 border-slate-400 pt-3">
+                                <p>$N - ?$</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-3 text-xl md:text-2xl">
+                            <p class="text-sky-700 font-black">Розв’язання:</p>
+                            <p>1) Час руху автомобіля: $t = \frac{l}{v} = \frac{200\,000\ \text{м}}{40\ \text{м}/\text{с}} = 5\,000\ \text{с}$.</p>
+                            <p>2) Повна теплота від згоряння пального: $Q_{\text{повна}} = q \cdot m = 4,2 \cdot 10^7\ \frac{\text{Дж}}{\text{кг}} \cdot 16\ \text{кг} = 6,72 \cdot 10^8\ \text{Дж}$.</p>
+                            <p>3) Корисна робота двигуна: $A_{\text{кор}} = \eta \cdot Q_{\text{повна}} = 0,3 \cdot 6,72 \cdot 10^8\ \text{Дж} = 2,016 \cdot 10^8\ \text{Дж}$.</p>
+                            <p>4) Потужність двигуна автомобіля: $N = \frac{A_{\text{кор}}}{t} = \frac{2,016 \cdot 10^8\ \text{Дж}}{5\,000\ \text{с}} = 40\,320\ \text{Вт} = 40,32\ \text{кВт}$.</p>
+                            <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-4 mt-4 text-emerald-900 font-black">
+                                Відповідь: $N = 40,32\ \text{кВт}$ (або $\approx 40\ \text{кВт}$).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // Безпечне оновлення формул MathJax
+        function renderMath() {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch(err => console.log(err));
+            }
+        }
+
+        // Плавний скролінг до обраного розділу
+        function scrollToSection(sectionId) {
+            const container = document.getElementById('main-scroll');
+            const target = document.getElementById(sectionId);
+            if (container && target) {
+                const topPos = target.offsetTop - container.offsetTop - 16;
+                container.scrollTo({ top: topPos, behavior: 'smooth' });
+            }
+        }
+
+        // Відкриття прихованих відповідей у зошиті
+        function revealBlock(btn) {
+            btn.classList.add('hidden');
+            if (btn.nextElementSibling) {
+                btn.nextElementSibling.classList.remove('hidden');
+                renderMath();
+            }
+        }
+
+        // Заповнення схеми видів теплових двигунів (Завдання 5.1)
+        function fillEnginesScheme() {
+            document.getElementById('sch-1').value = 'Двигун внутрішнього згоряння';
+            document.getElementById('sch-1a').value = 'бензиновий';
+            document.getElementById('sch-1b').value = 'дизельний';
+            document.getElementById('sch-2').value = 'Парова та газова турбіни';
+            document.getElementById('sch-3').value = 'Реактивні двигуни';
+            document.getElementById('sch-4').value = 'Парова машина';
+
+            ['sch-1', 'sch-1a', 'sch-1b', 'sch-2', 'sch-3', 'sch-4'].forEach(id => {
+                const el = document.getElementById(id);
+                el.style.backgroundColor = '#d1fae5';
+                el.style.borderColor = '#10b981';
+            });
+        }
+
+        // Перевірка та заповнення назв тактів ДВЗ (Завдання 5.2)
+        function checkTaktNames() {
+            const check = (id, valid) => {
+                const el = document.getElementById(id);
+                const val = el.value.trim().toLowerCase();
+                if (valid.includes(val)) {
+                    el.style.backgroundColor = '#d1fae5';
+                    el.style.borderColor = '#10b981';
+                } else {
+                    el.style.backgroundColor = '#ffe4e6';
+                    el.style.borderColor = '#f43f5e';
+                }
+            };
+            check('takt-name-1', ['впуск']);
+            check('takt-name-2', ['стиснення', 'стискання']);
+            check('takt-name-3', ['робочий хід']);
+            check('takt-name-4', ['випуск']);
+        }
+
+        function fillTaktNames() {
+            document.getElementById('takt-name-1').value = 'впуск';
+            document.getElementById('takt-name-2').value = 'стиснення';
+            document.getElementById('takt-name-3').value = 'робочий хід';
+            document.getElementById('takt-name-4').value = 'випуск';
+            checkTaktNames();
+        }
+
+        // Перевірка та заповнення тексту про парову турбіну (Завдання 6)
+        function checkTurbineText() {
+            const check = (id, valid) => {
+                const el = document.getElementById(id);
+                const val = el.value.trim().toLowerCase();
+                if (valid.includes(val)) {
+                    el.style.backgroundColor = '#d1fae5';
+                    el.style.borderColor = '#10b981';
+                } else {
+                    el.style.backgroundColor = '#ffe4e6';
+                    el.style.borderColor = '#f43f5e';
+                }
+            };
+            check('turb-1', ['згоряння палива']);
+            check('turb-2', ['пари', 'водяної пари']);
+            check('turb-3', ['сопел', 'сопла']);
+            check('turb-4', ['обертається', 'починає обертатися']);
+            check('turb-5', ['механічну роботу', 'роботу']);
+        }
+
+        function fillTurbineText() {
+            document.getElementById('turb-1').value = 'згоряння палива';
+            document.getElementById('turb-2').value = 'пари';
+            document.getElementById('turb-3').value = 'сопел';
+            document.getElementById('turb-4').value = 'обертається';
+            document.getElementById('turb-5').value = 'механічну роботу';
+            checkTurbineText();
+        }
+
+        // Перемикання відображення повного розв'язання задачі
+        function toggleSolution(solId) {
+            const solBlock = document.getElementById(solId);
+            if (solBlock) {
+                solBlock.classList.toggle('hidden');
+                renderMath();
+            }
+        }
+
+        // Послайдове перемикання задач у розділі 11
+        function switchTaskSlide(slideId, btn) {
+            document.querySelectorAll('.task-slide-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            document.getElementById(slideId).classList.remove('hidden');
+
+            document.querySelectorAll('.task-slide-btn').forEach(b => {
+                b.className = 'task-slide-btn bg-white hover:bg-rose-50 text-slate-800 border-2 border-slate-300 font-black text-xl md:text-2xl py-3.5 px-4 rounded-2xl transition';
+            });
+            btn.className = 'task-slide-btn active bg-rose-600 text-white border-2 border-rose-600 font-black text-xl md:text-2xl py-3.5 px-4 rounded-2xl shadow-sm transition';
+            
+            renderMath();
+        }
+
+        // Універсальна перевірка числових відповідей у задачах 11.1–11.2
+        function checkTask(inputId, expected, solId) {
+            const input = document.getElementById(inputId);
+            const val = parseFloat(input.value.replace(',', '.'));
+            
+            if (!isNaN(val) && Math.abs(val - expected) < 0.35) {
+                input.classList.remove('bg-sky-50', 'bg-rose-100', 'border-rose-500', 'text-rose-900');
+                input.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                const sol = document.getElementById(solId);
+                if (sol) {
+                    sol.classList.remove('hidden');
+                    renderMath();
+                }
+            } else {
+                input.classList.remove('bg-sky-50', 'bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                input.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+            }
+        }
+
+        // Повноекранний режим
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => console.log(err));
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        window.onload = renderMath;
+    </script>
+</body>
+</html>
